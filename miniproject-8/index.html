@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive archive of home, built with p5.js.">
+  <title>Between Here and Home</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+  <script defer src="sketch.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">Between Here and Home</a>
+    <nav aria-label="Project">
+      <a href="blog.html">Prototype blog</a>
+      <button id="sound" type="button" aria-pressed="false">Sound off</button>
+    </nav>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">A time capsule from 2026 to 3026</p>
+      <h1>Between Here<br>and Home.</h1>
+      <p>Open the memories scattered between Kazakhstan and Shanghai, then leave a memory of your own.</p>
+    </section>
+    <section class="stage" aria-label="Memory map">
+      <div id="sky">
+        <div class="legend" aria-hidden="true">
+          <span class="home">HOME <small>Kazakhstan</small></span>
+          <span class="here">HERE <small>Shanghai</small></span>
+        </div>
+        <p id="load-error" hidden>The star map could not load. You can still open the memories below.</p>
+      </div>
+      <div class="status">
+        <span id="count" aria-live="polite">0 / 8 memories opened</span>
+        <span>Move to connect · Click or tap a star to open it</span>
+      </div>
+    </section>
+    <div class="cards">
+      <section class="card">
+        <p class="eyebrow" id="memory-origin">Memory archive</p>
+        <div aria-live="polite">
+          <h2 id="memory-title">Every light carries something.</h2>
+          <p id="memory-text">Choose a star in the map or a memory below.</p>
+        </div>
+        <div id="memory-buttons" class="memory-buttons" aria-label="Memories"></div>
+      </section>
+      <section class="card">
+        <p class="eyebrow">Add a memory</p>
+        <h2>What feels like home?</h2>
+        <p>Your word or phrase becomes a violet star, saved in this browser.</p>
+        <form id="memory-form">
+          <input id="memory-input" maxlength="60" required aria-label="Your memory" placeholder="e.g. familiar voices">
+          <button type="submit">Add star</button>
+        </form>
+        <p id="notice" role="status"></p>
+        <div class="archive-actions">
+          <button id="export" type="button">Export memories</button>
+          <button id="clear" type="button">Clear my stars</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>Angsar Zhanke · Creative Coding Lab · Mini Project 8</footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototype documentation for Between Here and Home, a Creative Coding Lab project.">
+  <title>Between Here and Home · Mini Project 8</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">Between Here and Home</a>
+    <nav aria-label="Project"><a href="./">Open the prototype</a></nav>
+  </header>
+  <main class="post">
+    <article>
+      <p class="eyebrow">Creative Coding Lab · Mini Project 8</p>
+      <h1>Between Here and Home</h1>
+      <p>Angsar Zhanke · Project B Prototype</p>
+      <p><a href="./">Try the interactive prototype</a> · <a href="https://github.com/Yumzo/prjA/tree/main/miniproject-8">Source code</a></p>
+      <h2>Concept</h2>
+      <p>Between Here and Home is a digital time capsule addressed to someone living in 3026. The idea comes from moving from Kazakhstan to Shanghai and wondering which parts of home travel with me. The map has two constellations. Amber stars hold memories associated with Kazakhstan, while teal ones hold impressions of Shanghai. Visitors can open a star to find a short fragment, such as a familiar voice or the feeling of hearing a new language.</p>
+      <figure>
+        <img src="prototype.webp" width="1120" height="1060" alt="Prototype with amber and teal constellations, a violet visitor star, and the open memory The table.">
+        <figcaption>The working prototype after opening a memory and adding a violet visitor star.</figcaption>
+      </figure>
+      <h2>How it works</h2>
+      <p>The interface uses HTML and CSS for the archive and p5.js for the star map. Each memory has a position, a color group and a short text. In the draw loop, a distance check connects nearby stars to the cursor. The same distance calculation finds the closest star on a click or tap. Visitors can also open memories with the buttons under the canvas. Adding a phrase creates a violet star in the space between the two groups and saves the phrase in that browser.</p>
+      <h2>What changed in the prototype</h2>
+      <p>An early version placed the stars at random points along two orbits. This made the layout change when the archive rebuilt. This version gives each original memory a fixed anchor and adds only a small drift around it, so a star stays where a visitor expects to find it. One question for the next prototype is whether visitors notice that they can add a memory without being prompted.</p>
+      <p class="credits">Built with <a href="https://p5js.org/">p5.js</a>. Artistic references include <a href="https://www.number27.org/wefeelfine">We Feel Fine</a> and <a href="https://www.futurelibrary.no/">Future Library</a>. ChatGPT assisted with code revisions and documentation.</p>
+    </article>
+  </main>
+  <footer>Angsar Zhanke · NYU Shanghai · Creative Coding Lab</footer>
+</body>
+</html>
