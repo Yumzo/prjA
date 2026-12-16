@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Groove — Mini Project 7 Blog</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><p class="course">CC Lab · Mini Project 7</p><a href="./">Open the sketch →</a></header>
+<article><h1>Pocket Groove</h1>
+<p>Angsar Zhanke · Object Dancers</p>
+<p><a href="./">Try the sketch</a> · <a href="https://github.com/Yumzo/prjA/blob/main/miniproject-7/dancer.js">Dancer class</a> · <a href="https://github.com/Yumzo/prjA/tree/main/miniproject-7">Source code</a></p>
+<h2>Concept</h2>
+<p>For this project I wanted to make a small robot that looks like it is dancing to its own music. Its body looks a little like an old cassette player and I used warm orange and green colors because I wanted it to look friendly. The style is mostly simple shapes, I was more interested in how the parts of the robot move together than adding a lot of details.</p>
+<h2>Development process</h2>
+<p>The first part was drawing the body, head, arms and legs with circles, rectangles and lines. I put the center of the robot at (0, 0) inside the class and used translate to put the robot at the position that is given in the constructor. The idea is that the robot should be possible to use in a different sketch without changing its whole code.</p>
+<p>For the movement I used sin with a time variable that changes in update(). It gives me an angle that goes back and forth, so I can use that for the arms and legs. I also used abs and sin to make the robot bounce a little when it dances. The head has a smaller rotation than the arms because I wanted it to look like it was nodding along with the movement.</p>
+<pre>this.time += 0.075;
+this.bounce = abs(sin(this.time * 2)) * 8;
+this.armAngle = sin(this.time * 2) * 0.65;
+this.legAngle = sin(this.time * 2) * 0.26;</pre>
+<p>One important thing is where each part rotates. If the origin is in the middle of the body, rotating the arm makes it move in a weird way. So inside my arm function I use push, translate to the shoulder and rotate from there. Then pop lets me draw the other arm without using the same rotation. I did something similar for the legs and the head.</p>
+<p>I wanted to show that the class can be reused, so I also made a trio mode. All three robots use the same AngsarDancer class. I only give them different positions when creating them, and their time starts at a different point, so they do not all move in exactly the same way. The sketch also has a pause button.</p>
+<h2>What I learned</h2>
+<p>Having an independent class is useful because the dancer does not need the dance floor or the other parts of the website to work. It only needs p5.js and a starting position. If someone else wants to use it for the dance party they can make a new AngsarDancer and call update() and display() every frame. It also makes the code easier to read than having the whole robot drawn directly inside draw().</p>
+<p>When you work with other peoples code it can be difficult if everyone uses the same global variable names, or has a different way of setting positions. For this reason the dancer has its own variables inside the class. Modularity here means separating the robot into a class and separating its movement from how it is drawn. Reusability means I can make another robot using the same class without copying the code again.</p>
+<p>Something I would like to improve is having more dance moves. Right now the movement repeats, but it would be interesting to switch between a few different moves and maybe have them respond to music.</p>
+<h2>References and credits</h2>
+<p><a href="https://p5js.org/reference/">p5.js reference</a> for drawing, transformations and trigonometry. ChatGPT assisted with the code, testing and documentation for this late submission.</p>
+</article><footer>Angsar Zhanke · NYU Shanghai · Creative Coding Lab</footer>
+</main></body></html>
